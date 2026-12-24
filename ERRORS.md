@@ -33,3 +33,11 @@ Consultar este arquivo antes de investigar um problema relacionado. Acrescentar 
 - **Causa:** o mouse deixa de responder ao receptor enquanto está na base. Ainda não se sabe se ele repousa ou troca de receptor. A conversão e a leitura estão corretas; não há como saber, por esse caminho, se está carregando.
 - **Solução:** no módulo do SwissTechKnife, a última carga conhecida continua no ícone, em cinza, com o horário no tooltip e na página. O app nativo continua mostrando `?`.
 - **Prevenção:** não tratar status `04` como 0% nem como valor atual. Para saber se carregou, comparar a carga quando o mouse voltar a responder.
+- **Pelo cabo USB (mesmo dia, `1532:00CC`):** `07/84 = 1` assim que ligado e a carga subiu de `0x40` (25%) para `0x45` (27%) em cerca de 90 s. Se a porcentagem não sobe na base, a suspeita é a base, não o app.
+
+## CI: executável de teste do módulo não encontrado (1.1.0)
+
+- **Sintoma:** `pack-module.ps1` compila sem erros no CI e falha com `BasiliskBattery.Module.Tests.exe is not recognized`; localmente funciona.
+- **Causa:** o ambiente do compilador nativo (vcvars) define a variável `Platform=x64`. O MSBuild a lê como propriedade e grava em `bin/x64/Release/net48`, não em `bin/Release/net48`.
+- **Solução:** `-p:Platform=AnyCPU` no `dotnet build` do script.
+- **Prevenção:** para reproduzir localmente, apagar `bin` e `obj` do módulo e rodar o script com `$env:Platform = 'x64'`.

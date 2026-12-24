@@ -16,7 +16,8 @@ $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
 if ($manifest.version -ne $version) { throw "module.json tem a versão $($manifest.version); VERSION tem $version." }
 if (-not ($manifest.releaseNotes | Where-Object { $_.version -eq $version })) { throw "module.json não tem releaseNotes da versão $version." }
 
-dotnet build $tests -c $Configuration -v q --nologo | Out-Host
+# O vcvars do CI define Platform=x64, que mudaria a saída para bin/x64/.
+dotnet build $tests -c $Configuration -p:Platform=AnyCPU -v q --nologo | Out-Host
 if ($LASTEXITCODE) { throw 'Falha ao compilar o módulo.' }
 & (Join-Path $tests "bin/$Configuration/net48/BasiliskBattery.Module.Tests.exe") | Out-Host
 if ($LASTEXITCODE) { throw 'Falha nos testes do módulo.' }
