@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## [1.1.0] - 2026-12-24
+
+- Novo módulo para o SwissTechKnife: a porcentagem da bateria na área de notificações, sem precisar deste app instalado.
+- No módulo, o ícone mostra um raio enquanto o mouse carrega, e a página avisa quando a energia não está chegando ao mouse.
+
 ## [1.0.3] - 2026-10-05
 
 - Ao passar o mouse sobre o ícone, veja a porcentagem da bateria no tooltip do Windows, inclusive em 100%.

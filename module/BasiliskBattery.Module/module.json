@@ -1,0 +1,18 @@
+{
+  "id": "basilisk-battery",
+  "version": "1.1.0",
+  "entryAssembly": "BasiliskBattery.Module.dll",
+  "entryType": "BasiliskBattery.Module.BasiliskBatteryModule",
+  "sdkVersion": 1,
+  "activation": "startup",
+  "loadMode": "memory",
+  "releaseNotes": [
+    {
+      "version": "1.1.0",
+      "notes": [
+        "First release as a SwissTechKnife module: the battery percentage of the Basilisk V3 Pro and V3 Pro 35K in the notification area.",
+        "The icon shows a bolt while the mouse is charging, and the page says when no power is reaching it."
+      ]
+    }
+  ]
+}

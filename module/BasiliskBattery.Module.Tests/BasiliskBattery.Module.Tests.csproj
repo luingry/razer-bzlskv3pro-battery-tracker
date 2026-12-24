@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BasiliskBattery.Module.Tests</RootNamespace>
+    <AssemblyName>BasiliskBattery.Module.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SwissTechKnife.Sdk" HintPath="..\BasiliskBattery.Module\lib\SwissTechKnife.Sdk.dll" Private="true" />
+    <ProjectReference Include="..\BasiliskBattery.Module\BasiliskBattery.Module.csproj" />
+  </ItemGroup>
+</Project>

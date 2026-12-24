@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SwissTechKnife module: a C# port of src/device.cpp and src/icon.cpp that runs inside the host. No other dependency. -->
+  <PropertyGroup>
+    <RootNamespace>BasiliskBattery.Module</RootNamespace>
+    <AssemblyName>BasiliskBattery.Module</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile-only: the host provides the one shared copy at runtime. -->
+    <Reference Include="SwissTechKnife.Sdk" HintPath="lib\SwissTechKnife.Sdk.dll" Private="false" />
+    <None Include="module.json" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="BasiliskBattery.Module.Tests" />
+  </ItemGroup>
+</Project>
