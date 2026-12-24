@@ -17,6 +17,10 @@ Clique no ícone da bateria ou use o botão direito para abrir o menu. Ative **I
 
 A consulta ocorre a cada 30 segundos e após conexão/retomada. O tooltip informa carregamento quando disponível. O app não altera configurações do mouse e não exige Synapse.
 
+## Módulo do SwissTechKnife
+
+O mesmo monitor existe como módulo do [SwissTechKnife](https://github.com/luingry/SwissTechKnife) (0.7.0 ou mais recente): instale **Basilisk Battery** na página de módulos. Ele mostra a porcentagem no ícone do módulo, um raio enquanto o mouse carrega e, na página, desde quando a carga está no mesmo nível. O módulo não depende deste app; com o módulo ativo, saia do app e desative **Iniciar com o Windows** para não ter dois ícones.
+
 ## Compatibilidade
 
 | Mouse | Cabo USB | Receptor wireless 2,4 GHz |
