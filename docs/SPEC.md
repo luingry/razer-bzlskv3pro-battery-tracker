@@ -32,5 +32,5 @@
 ## Entrega
 
 - Repositório Git/GitHub com código, documentação, `VERSION`, changelog, `ERRORS.md` e workflow Windows.
-- Cada versão entregue tem release no GitHub, instalador, portátil e checksum; notas concisas para usuário final. Não apagar releases anteriores.
+- Cada versão entregue tem release no GitHub, instalador, portátil e checksum; notas concisas para usuário final. Só as 3 releases mais recentes ficam disponíveis; as tags ficam todas.
 - Validar localmente e no GitHub. Registrar o que foi realmente testado e diferenciar suporte implementado de conexão fisicamente validada.

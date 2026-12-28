@@ -13,7 +13,7 @@ Leia [docs/SPEC.md](docs/SPEC.md) antes de alterar o comportamento. Basilisk Bat
 - A versão do executável, do menu e do instalador vem automaticamente de `VERSION` via `scripts/build.ps1`. Não duplicar a versão em código. O assemblyIdentity do manifesto identifica o aplicativo Windows, não a versão do produto.
 - A versão em `module/BasiliskBattery.Module/module.json` acompanha `VERSION` (o empacotamento falha se divergir), com uma entrada em `releaseNotes` em inglês, uma frase por mudança.
 - Notas de release em português, breves e voltadas ao usuário; evitar detalhes internos de código/compilador.
-- O workflow compila e testa em PR/push. Em `main`, publica automaticamente a tag `vX.Y.Z`, instalador, executável portátil e SHA-256 se essa release ainda não existe. Preservar releases antigas; nunca sobrescrever arquivos de uma versão publicada.
+- O workflow compila e testa em PR/push. Em `main`, publica automaticamente a tag `vX.Y.Z`, instalador, executável portátil e SHA-256 se essa release ainda não existe. Nunca sobrescrever arquivos de uma versão publicada. Só as 3 releases mais recentes ficam no GitHub; o workflow apaga as mais antigas e mantém as tags (regra em `docs/MODULES.md`, *Releases kept*, no repositório SwissTechKnife).
 - Não declarar release concluída sem conferir sucesso do workflow, tag/commit e arquivos realmente disponíveis no GitHub.
 
 ## Validação e entrega
