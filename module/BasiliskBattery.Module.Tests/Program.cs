@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media;
@@ -48,6 +50,7 @@ namespace BasiliskBattery.Module.Tests
             Run("Icon differs by level, charging and availability at every size", Icons);
             Run("Page shows every state", Pages);
             Run("Module starts, stops and leaves nothing running", Lifecycle);
+            Run("The standalone app is recognized even when its mutex may not be opened", Standalone);
             Console.WriteLine(_failed == 0 ? "Module tests: passed" : "Module tests: FAILED");
             return _failed == 0 ? 0 : 1;
         }
@@ -70,6 +73,18 @@ namespace BasiliskBattery.Module.Tests
             Check(Enumerable.Range(1, 255).All(i => Protocol.Percent((byte)i) >= Protocol.Percent((byte)(i - 1))), "monotonic");
             Check(Protocol.ToneOf(-1) == Tone.Unavailable && Protocol.ToneOf(24) == Tone.Low && Protocol.ToneOf(25) == Tone.Medium && Protocol.ToneOf(49) == Tone.Medium && Protocol.ToneOf(50) == Tone.High, "tones");
             Check(new ushort[] { 0xaa, 0xab, 0xcc, 0xcd }.All(Protocol.Supported) && !Protocol.Supported(0x99), "devices");
+        }
+
+        private static void Standalone()
+        {
+            // Names of their own, so an app running on this PC does not matter.
+            string name = @"Local\BasiliskBattery.Tests." + Guid.NewGuid().ToString("N");
+            Check(!StandaloneApp.IsHeld(name), "no app");
+            using (new Mutex(false, name)) Check(StandaloneApp.IsHeld(name), "app with the same rights");
+
+            var denied = new MutexSecurity();
+            denied.AddAccessRule(new MutexAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null), MutexRights.FullControl, AccessControlType.Deny));
+            using (new Mutex(false, name + ".denied", out _, denied)) Check(StandaloneApp.IsHeld(name + ".denied"), "app with other rights");
         }
 
         private static void History()

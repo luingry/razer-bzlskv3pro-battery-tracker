@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## [1.1.1] - 2026-12-28
+
+- No módulo do SwissTechKnife, a bateria continua atualizando quando o app Basilisk Battery está aberto como administrador.
+
 ## [1.1.0] - 2026-12-24
 
 - Novo módulo para o SwissTechKnife: a porcentagem da bateria na área de notificações, sem precisar deste app instalado.
