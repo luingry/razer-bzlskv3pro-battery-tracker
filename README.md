@@ -1,123 +1,125 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Logo do Basilisk Battery" width="112" height="112" />
+  <img src="assets/logo.png" alt="Basilisk Battery logo" width="112" height="112" />
 </p>
 
 <h1 align="center">Basilisk Battery</h1>
 
 <p align="center">
-  <strong>A bateria do seu Razer Basilisk, ao lado do relógio.</strong><br />
-  A porcentagem do V3 Pro e do V3 Pro 35K sempre à vista, sem precisar do Synapse.
+  <strong>Your Razer Basilisk battery, next to the clock.</strong><br />
+  The percentage of the V3 Pro and V3 Pro 35K always in sight, without Synapse.
 </p>
 
 <p align="center">
-  <a href="https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest"><img src="https://img.shields.io/github/v/release/luingry/razer-bzlskv3pro-battery-tracker?style=flat-square&label=release&color=44D62C" alt="Última versão" /></a>
-  <img src="https://img.shields.io/badge/SwissTechKnife-m%C3%B3dulo-E8743C?style=flat-square" alt="Também é um módulo do SwissTechKnife" />
+  <a href="https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest"><img src="https://img.shields.io/github/v/release/luingry/razer-bzlskv3pro-battery-tracker?style=flat-square&label=release&color=44D62C" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/SwissTechKnife-module-E8743C?style=flat-square" alt="Also a SwissTechKnife module" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 | 11" />
-  <img src="https://img.shields.io/badge/C%2B%2B-Win32-00599C?style=flat-square" alt="C++ e Win32" />
-  <img src="https://img.shields.io/badge/idioma-Portugu%C3%AAs-555?style=flat-square" alt="Português" />
-  <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-555?style=flat-square" alt="Licença MIT" />
+  <img src="https://img.shields.io/badge/C%2B%2B-Win32-00599C?style=flat-square" alt="C++ and Win32" />
+  <img src="https://img.shields.io/badge/language-Portugu%C3%AAs-555?style=flat-square" alt="Interface in Portuguese" />
+  <img src="https://img.shields.io/badge/license-MIT-555?style=flat-square" alt="MIT license" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest"><b>⬇ Baixar para Windows</b></a>
+  <a href="https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest"><b>⬇ Download for Windows</b></a>
   &nbsp;·&nbsp;
-  <a href="#como-usar">Como usar</a>
+  <a href="#how-it-works">How it works</a>
   &nbsp;·&nbsp;
-  <a href="#módulo-do-swisstechknife">Módulo do SwissTechKnife</a>
+  <a href="#swisstechknife-module">SwissTechKnife module</a>
   &nbsp;·&nbsp;
-  <a href="#para-desenvolvedores">Para desenvolvedores</a>
+  <a href="#for-developers">For developers</a>
+  &nbsp;·&nbsp;
+  <a href="README.pt-BR.md">Leia em português</a>
 </p>
 
 <p align="center">
-  <img src="docs/images/icons.png" alt="Os ícones do Basilisk Battery: cinza sem leitura, vermelho abaixo de 25%, amarelo de 25% a 49%, verde a partir de 50%, com um raio ao carregar e um check em 100%" width="720" />
+  <img src="docs/images/icons.png" alt="The Basilisk Battery icons: gray without a reading, red below 25%, yellow from 25% to 49%, green from 50%, with a bolt while charging and a check at 100%" width="720" />
 </p>
 
-## Por quê
+## Why
 
-O mouse sem fio sempre avisa que a bateria acabou no pior momento. E para ver quanto resta, você teria que deixar o Synapse aberto.
+A wireless mouse always tells you its battery is dead at the worst moment. And to see how much is left, you would have to keep Synapse open.
 
-O Basilisk Battery faz só isso, e bem: um ícone com o número, na área de notificação.
+Basilisk Battery does just that one thing, and does it well: an icon with the number, in the notification area.
 
-- **Uma olhada basta.** O ícone é a própria porcentagem, com uma cor para cada nível.
-- **Sem Synapse.** Ele lê a bateria direto do mouse e não muda nenhuma configuração.
-- **Muito leve.** Um programa pequeno e nativo, sem nada extra para instalar.
-- **Privado.** Não acessa a internet.
+- **One glance is enough.** The icon is the percentage itself, with a color for each level.
+- **No Synapse.** It reads the battery straight from the mouse and changes none of its settings.
+- **Very light.** A small native program, with nothing extra to install.
+- **Private.** It never goes online.
 
-## Começando
+## Getting started
 
-1. Baixe `BasiliskBattery-Setup-<versão>.exe` na [última versão](https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest) e instale. Não precisa de administrador.
-2. Veja o ícone ao lado do relógio. Se ele ficar escondido, abra a setinha `^` e arraste-o para a barra.
-3. Clique no ícone e ative **Iniciar com o Windows** para tê-lo todos os dias.
+1. Download `BasiliskBattery-Setup-<version>.exe` from the [latest release](https://github.com/luingry/razer-bzlskv3pro-battery-tracker/releases/latest) and install it. No administrator rights needed.
+2. Look for the icon next to the clock. If Windows hides it, open the `^` arrow and drag it to the taskbar.
+3. Click the icon and turn on **Iniciar com o Windows** (start with Windows) to have it every day.
 
-Prefere não instalar? A mesma página tem a versão portátil, `BasiliskBattery-<versão>.exe`.
+Prefer not to install? The same page has the portable version, `BasiliskBattery-<version>.exe`.
 
-Os arquivos não têm assinatura digital, então o Windows pode mostrar um aviso: clique em **Mais informações** → **Executar assim mesmo**.
+The files have no digital signature, so Windows may show a warning: choose **More info** → **Run anyway**.
 
-## Como usar
+## How it works
 
-| Ícone | O que significa |
+| Icon | What it means |
 |---|---|
-| **Verde** | De 50% a 100% |
-| **Amarelo** | De 25% a 49% |
-| **Vermelho** | Menos de 25% |
+| **Green** | 50% to 100% |
+| **Yellow** | 25% to 49% |
+| **Red** | Below 25% |
 | **Check** | 100% |
-| **Raio** | Carregando |
-| **Cinza com `?`** | Mouse desligado, desconectado ou sem resposta |
+| **Bolt** | Charging |
+| **Gray with `?`** | Mouse off, disconnected or not answering |
 
-| Você quer… | Faça assim |
+| You want to… | Do this |
 |---|---|
-| Ver os detalhes | Passe o mouse sobre o ícone |
-| Atualizar na hora, ver a versão ou sair | Clique no ícone e escolha no menu |
+| See the details | Point at the icon |
+| Refresh now, see the version or quit | Click the icon and choose from the menu |
 
-A leitura é refeita a cada 30 segundos e sempre que o mouse conecta ou o PC volta da suspensão.
+The battery is read every 30 seconds, and whenever the mouse connects or the PC wakes up.
 
-## Módulo do SwissTechKnife
+## SwissTechKnife module
 
-O Basilisk Battery também é um módulo do [SwissTechKnife](https://github.com/luingry/SwissTechKnife), o app que reúne pequenas ferramentas para Windows. Abra o SwissTechKnife → **Módulos** → **Basilisk Battery** → **Instalar**.
+Basilisk Battery is also a module of [SwissTechKnife](https://github.com/luingry/SwissTechKnife), the app that brings small Windows tools together. Open SwissTechKnife → **Modules** → **Basilisk Battery** → **Install**.
 
-Além da porcentagem no ícone, a página do módulo mostra se o mouse está carregando e desde quando a carga está no mesmo nível.
+Besides the percentage on the icon, the module's page shows whether the mouse is charging and since when the battery has been at the same level. The module speaks English and Portuguese, following SwissTechKnife.
 
-O módulo não depende deste app. Se usar o módulo, saia do app e desative **Iniciar com o Windows** nele, para não ficar com dois ícones.
+The module does not depend on this app. If you use the module, quit the app and turn off its **Iniciar com o Windows**, so you don't end up with two icons.
 
-## Mouses compatíveis
+## Supported mice
 
-| Mouse | Cabo USB | Receptor sem fio 2,4 GHz |
+| Mouse | USB cable | 2.4 GHz wireless receiver |
 |---|---|---|
 | Basilisk V3 Pro | `1532:00AA` | `1532:00AB` |
 | Basilisk V3 Pro 35K | `1532:00CC` | `1532:00CD` |
 
-O V3 Pro 35K sem fio foi testado com o mouse em mãos. As outras conexões estão implementadas, mas ainda não foram confirmadas em um mouse real. Se você tem um deles, [conte como foi](https://github.com/luingry/razer-bzlskv3pro-battery-tracker/issues).
+The V3 Pro 35K over wireless was tested on a real mouse. The other connections are implemented but not yet confirmed on real hardware. If you have one of them, [tell us how it went](https://github.com/luingry/razer-bzlskv3pro-battery-tracker/issues).
 
-Bluetooth e Mouse Dock Pro não são compatíveis.
+Bluetooth and the Mouse Dock Pro are not supported.
 
-## Requisitos
+## Requirements
 
-Windows 10 ou 11 (64 bits). O módulo precisa do SwissTechKnife 0.7.0 ou mais novo.
+Windows 10 or 11 (64-bit). The module needs SwissTechKnife 0.7.0 or newer.
 
-## Para desenvolvedores
+## For developers
 
-O app é C++17 com APIs nativas do Windows, sem dependências. O módulo é C#/WPF e fica em `module/`.
+The app is C++17 on native Windows APIs, with no dependencies. The module is C#/WPF and lives in `module/`.
 
 ```powershell
-./scripts/build.ps1 -Installer                                       # Developer PowerShell x64 do Visual Studio + Inno Setup 6
-./scripts/build.ps1 -Toolchain D:\Tools\w64devkit\bin -Installer     # alternativa com w64devkit
-./scripts/pack-module.ps1                                            # testes e pacote do módulo do SwissTechKnife
-./build/BasiliskBattery.exe --diagnose artifacts/battery.json        # uma leitura do mouse, sem ficar aberto
-./build/BasiliskBattery.exe --export-icons artifacts/icons           # exporta os ícones
+./scripts/build.ps1 -Installer                                       # Visual Studio x64 Developer PowerShell + Inno Setup 6
+./scripts/build.ps1 -Toolchain D:\Tools\w64devkit\bin -Installer     # alternative, with w64devkit
+./scripts/pack-module.ps1                                            # SwissTechKnife module tests and package
+./build/BasiliskBattery.exe --diagnose artifacts/battery.json        # one reading of the mouse, without staying open
+./build/BasiliskBattery.exe --export-icons artifacts/icons           # exports the icons
 ```
 
-O build testa o protocolo e os limiares, confere a versão e gera o instalador com o checksum em `artifacts/`. Um push em `main` com uma `VERSION` ainda não publicada cria a release; só as 3 mais recentes ficam no GitHub.
+The build tests the protocol and the thresholds, checks the version and writes the installer and its checksum to `artifacts/`. Pushing an unpublished `VERSION` to `main` creates the release; only the 3 most recent ones stay on GitHub.
 
-- [Especificação](docs/SPEC.md), [validação da primeira versão](docs/VALIDATION.md) e [regras do projeto](AGENTS.md)
-- Problemas conhecidos e soluções: [ERRORS.md](ERRORS.md)
-- [w64devkit](https://github.com/skeeto/w64devkit), o compilador alternativo
+- [Specification](docs/SPEC.md), [validation of the first version](docs/VALIDATION.md) and [project rules](AGENTS.md)
+- Known problems and their fixes: [ERRORS.md](ERRORS.md)
+- [w64devkit](https://github.com/skeeto/w64devkit), the alternative compiler
 
-## Créditos
+## Credits
 
-Os identificadores e o formato dos relatórios foram conferidos no [OpenRazer](https://github.com/openrazer/openrazer/blob/master/driver/razermouse_driver.c), e o comportamento do HID no Windows, no [HIDAPI](https://github.com/libusb/hidapi/blob/master/windows/hid.c). Nenhum código deles foi incorporado. A logo foi gerada com o ChatGPT ([detalhes](docs/ASSETS.md)).
+The identifiers and the report format were checked against [OpenRazer](https://github.com/openrazer/openrazer/blob/master/driver/razermouse_driver.c), and the behavior of HID on Windows against [HIDAPI](https://github.com/libusb/hidapi/blob/master/windows/hid.c). None of their code was included. The logo was generated with ChatGPT ([details](docs/ASSETS.md)).
 
-Projeto independente, sem vínculo com a Razer.
+An independent project, not affiliated with Razer.
 
-## Licença
+## License
 
 [MIT](LICENSE) © luingry
