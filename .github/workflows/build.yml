@@ -14,14 +14,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  windows:
+  build:
     runs-on: windows-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Preparar compilador nativo x64
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         with:
           arch: x64
       - name: Instalar Inno Setup se necessário
@@ -29,7 +29,7 @@ jobs:
         run: |
           $paths = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "${env:ProgramFiles}\Inno Setup 6\ISCC.exe")
           if (-not ($paths | Where-Object { Test-Path -LiteralPath $_ })) {
-            choco install innosetup --no-progress -y
+            choco install innosetup --version=6.7.1 --no-progress -y
             if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar Inno Setup.' }
           }
       - name: Compilar, testar e gerar instalador
@@ -47,16 +47,32 @@ jobs:
         shell: pwsh
         run: ./scripts/pack-module.ps1
       - name: Guardar instalador e executável
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: BasiliskBattery-Windows-x64
           path: |
             artifacts/BasiliskBattery-*.exe
             artifacts/*.sha256
             artifacts/basilisk-battery-*.zip
+            artifacts/release-notes.md
           if-no-files-found: error
+
+  # Único job que pode escrever no repositório: não compila nada nem usa ferramenta de terceiros.
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: BasiliskBattery-Windows-x64
+          path: artifacts
       - name: Publicar versão nova automaticamente
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,8 +92,7 @@ jobs:
   # Só as 3 releases mais recentes ficam no GitHub: regra e script no repositório do SwissTechKnife
   # (docs/MODULES.md, "Releases kept").
   prune:
-    needs: windows
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: release
     runs-on: ubuntu-latest
     permissions:
       contents: write

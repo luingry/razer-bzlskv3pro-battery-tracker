@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -11,9 +10,6 @@ namespace BasiliskBattery.Module
 {
     internal sealed partial class ModulePage : UserControl, IModuleViewLifecycle
     {
-        /// <summary>Held by the standalone app (src/main.cpp) while it runs.</summary>
-        private const string StandaloneMutex = @"Local\BasiliskBattery.SingleInstance";
-
         private readonly BatteryState _state;
         private readonly Action _refresh;
 
@@ -73,10 +69,8 @@ namespace BasiliskBattery.Module
                 Level.Value = target;
             }
 
-            bool standalone = Mutex.TryOpenExisting(StandaloneMutex, out Mutex mutex);
-            mutex?.Dispose();
             Standalone.Text = Strings.Get("Standalone");
-            Standalone.Visibility = standalone ? Visibility.Visible : Visibility.Collapsed;
+            Standalone.Visibility = StandaloneApp.IsRunning() ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private Brush Brush(string key) => (Brush)FindResource(key);
